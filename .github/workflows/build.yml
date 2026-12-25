@@ -13,8 +13,10 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: unzip -q *.zip
+      - run: sed -i "s/com.radha.jap'/com.radha.jap2'/; s/applicationId 'com.radha.jap'/applicationId 'com.radha.jap2'/" RadhaJap/app/build.gradle
+      - run: sed -i "s/namespace 'com.radha.jap2'/namespace 'com.radha.jap'/" RadhaJap/app/build.gradle
       - run: gradle -p RadhaJap assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: RadhaJap-apk
+          name: RadhaJap-new
           path: RadhaJap/app/build/outputs/apk/debug/app-debug.apk
